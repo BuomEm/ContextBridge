@@ -93,7 +93,7 @@
 
 ### 🔵 Google Antigravity (Quick Install)
 
-[![Open Plugins in Antigravity](https://img.shields.io/badge/Open%20in%20Antigravity-Plugins%20UI-4285F4?style=for-the-badge&logo=google&logoColor=white)](antigravity://customizations/marketplaces)
+> 💡 GitHub strips custom `antigravity://` links in rendered READMEs, so use the CLI or one-line installer below (you can also paste `antigravity://customizations/marketplaces` into your browser or Run dialog to open the Plugins UI directly).
 
 **1. Antigravity CLI (direct GitHub link):**
 
