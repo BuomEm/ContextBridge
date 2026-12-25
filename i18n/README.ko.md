@@ -57,6 +57,8 @@
   </picture>
 </p>
 
+✨ Rich UI(`dil-v2`)가 포함된 6턴 ChatGPT 공유 링크를 붙여넣으면 일반 웹 도구는 `<meta property="og:title" content="Check out this chat">`에서 멈춥니다. ContextBridge는 내장된 대화 행을 추출하고 `row.frame.text`에서 깨끗한 사용자 프롬프트를 읽은 뒤, 내장된 [Acorn](../vendor/acorn.js)으로 DIL AST를 정적 분석해 GFM 표, `[x]` / `[ ]` 체크리스트, SVG 다이어그램 요약, 출처 링크 및 오프라인 CSP 격리 HTML(`default-src 'none'; img-src data:`)을 생성합니다.
+
 ## ⚡ 동작 방식
 
 <p align="center">

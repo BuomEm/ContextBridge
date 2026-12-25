@@ -57,6 +57,8 @@
   </picture>
 </p>
 
+✨ Pegas un enlace compartido de ChatGPT de 6 turnos con cargas Rich UI (`dil-v2`). Los lectores web convencionales se detienen en `<meta property="og:title" content="Check out this chat">`. ContextBridge extrae las filas integradas de la conversación, lee los mensajes del usuario limpios desde `row.frame.text`, y recorre estáticamente el AST DIL con [Acorn](../vendor/acorn.js) incluido para emitir tablas GFM, listas `[x]` / `[ ]`, resúmenes de diagramas SVG, citas y un informe HTML offline aislado (`default-src 'none'; img-src data:`).
+
 ## ⚡ Cómo funciona
 
 <p align="center">

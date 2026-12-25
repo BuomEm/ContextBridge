@@ -57,6 +57,8 @@
   </picture>
 </p>
 
+✨ Rich UI（`dil-v2`）を含む 6 ターンの ChatGPT 共有リンクを貼ると、通常の Web フェッチャーは `<meta property="og:title" content="Check out this chat">` で止まります。ContextBridge は埋め込み会話データを抽出し、`row.frame.text` から余計な UI 文字のないユーザー入力を読み取り、同梱の [Acorn](../vendor/acorn.js) で DIL AST を静的解析して、GFM 表・`[x]` / `[ ]` タスクリスト・SVG 図の要約・出典リンク・オフライン完結 HTML（`default-src 'none'; img-src data:`）を生成します。
+
 ## ⚡ 仕組み
 
 <p align="center">

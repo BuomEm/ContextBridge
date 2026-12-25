@@ -57,6 +57,8 @@
   </picture>
 </p>
 
+✨ 当你粘贴一个包含 Rich UI（`dil-v2`）的 6 轮 ChatGPT 分享链接时，常规抓取工具只会停在 `<meta property="og:title" content="Check out this chat">`。ContextBridge 会提取内嵌对话数据，直接从 `row.frame.text` 读取干净的用户提问，并用内置 [Acorn](../vendor/acorn.js) 静态解析 DIL AST，输出标准 GFM 表格、`[x]` / `[ ]` 任务清单、SVG 图表摘要、来源引用或完全离线的 CSP 隔离 HTML 报告（`default-src 'none'; img-src data:`）。
+
 ## ⚡ 工作原理
 
 <p align="center">

@@ -57,6 +57,8 @@
   </picture>
 </p>
 
+✨ Bạn dán một link chia sẻ ChatGPT gồm 6 lượt trao đổi có chứa Rich UI (`dil-v2`). Các công cụ web thông thường dừng ngay ở `<meta property="og:title" content="Check out this chat">`. ContextBridge tách toàn bộ dữ liệu hội thoại nhúng, đọc prompt người dùng sạch trực tiếp từ `row.frame.text`, và duyệt tĩnh AST DIL bằng [Acorn](../vendor/acorn.js) đi kèm để xuất bảng Markdown chuẩn, danh sách checklist `[x]` / `[ ]`, tóm tắt sơ đồ SVG, trích dẫn nguồn, hoặc file HTML ngoại tuyến độc lập (`default-src 'none'; img-src data:`).
+
 ## ⚡ Cách hoạt động
 
 <p align="center">
