@@ -336,7 +336,7 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
         Path: process.env.Path,
         CI: '',
       });
-      assert.strictEqual(updRes.status, 0, `Update check doctor failed: ${updRes.stderr}`);
+      assert.strictEqual(updRes.status, 0, `Update check doctor failed: stderr=${updRes.stderr}\nstdout=${updRes.stdout}`);
       assert(updRes.stderr.includes('Update available:') && updRes.stderr.includes('v99.0.0'), `Expected update notice on stderr, got: ${updRes.stderr}`);
       const updJson = JSON.parse(updRes.stdout);
       assert.strictEqual(updJson.ok, true, 'Update notice must never corrupt JSON stdout');
