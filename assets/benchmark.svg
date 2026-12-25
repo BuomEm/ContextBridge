@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 368" width="880" height="368">
+  <rect x="2" y="2" width="876" height="364" rx="16" fill="#FAF9F5" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#18181B">Peak Private RAM &amp; Wall-Clock Time (2 Live ChatGPT Rich UI Links)</text>
+  <text x="32" y="65" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#52525B">Measured on Windows x64: full 6-turn thread (/share/...) + single Rich UI post (/s/t_...), including DIL parsing &amp; offline image embedding.</text>
+
+  <!-- Row 1: ContextBridge HTTP Direct -->
+  <text x="32" y="110" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0D7A68">ContextBridge · HTTP Direct + DIL</text>
+  <rect x="290" y="93" width="28" height="24" rx="5" fill="#0D7A68"/>
+  <text x="328" y="110" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="700" fill="#0D7A68">55 MiB · 5.7s (-94% RAM, default)</text>
+
+  <!-- Row 2: ContextBridge Moli Fallback -->
+  <text x="32" y="152" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#18181B">ContextBridge · Moli v1.1.35 JS</text>
+  <rect x="290" y="135" width="40" height="24" rx="5" fill="#14B8A6"/>
+  <text x="340" y="152" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600" fill="#18181B">79 MiB · 12.7s (-92% RAM, on-demand fallback)</text>
+
+  <!-- Row 3: Chromium Headless Shell Optimized -->
+  <text x="32" y="194" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#3F3F46">Chromium Headless Shell (no-JS)</text>
+  <rect x="290" y="177" width="115" height="24" rx="5" fill="#A1A1AA"/>
+  <text x="415" y="194" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#3F3F46">228 MiB · 14.9s</text>
+
+  <!-- Row 4: Chromium Headless Shell DOM Rich UI -->
+  <text x="32" y="236" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#3F3F46">Chromium Headless Shell (DOM UI)</text>
+  <rect x="290" y="219" width="295" height="24" rx="5" fill="#71717A"/>
+  <text x="595" y="236" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#3F3F46">585 MiB · 52.9s</text>
+
+  <!-- Row 5: Edge Headless Parallel -->
+  <text x="32" y="278" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#3F3F46">Edge Headless (Playwright)</text>
+  <rect x="290" y="261" width="472" height="24" rx="5" fill="#3F3F46"/>
+  <text x="770" y="278" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#3F3F46">936 MiB</text>
+
+  <line x1="32" y1="308" x2="848" y2="308" stroke="#E4E4E7" stroke-width="1.5"/>
+  <text x="32" y="338" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" font-weight="600" fill="#18181B">Parity verified:  7/7 turns  ·  4/4 DIL payloads  ·  18/18 tables  ·  13/13 offline images  ·  4/4 SVGs  ·  22/22 checkboxes</text>
+</svg>

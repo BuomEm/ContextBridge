@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250">
+  <rect x="2" y="2" width="876" height="246" rx="16" fill="#12151B" stroke="#27272A" stroke-width="2"/>
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#F4F4F5">Stop at the first rung that holds. Never download a browser unless HTTP fails.</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="44" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">RUNG 1 · DEFAULT</text>
+  <text x="44" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">HTTP Direct</text>
+  <text x="44" y="138" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">Sec-Fetch-Dest: document</text>
+  <text x="44" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">Keeps ogimg query intact.</text>
+  <text x="44" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">~55 MiB · 0 binaries</text>
+
+  <path d="M224 142 H238" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Step 2 -->
+  <rect x="242" y="64" width="184" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="258" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#A1A1AA">RUNG 2 · RETRY</text>
+  <text x="258" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Full Nav Headers</text>
+  <text x="258" y="138" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">Retries once if an edge</text>
+  <text x="258" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">proxy served preview meta.</text>
+  <text x="258" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#A1A1AA">Only if Rung 1 misses</text>
+
+  <path d="M430 142 H444" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Step 3 -->
+  <rect x="448" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="464" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#A1A1AA">RUNG 3 · FALLBACK</text>
+  <text x="464" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Moli Portable JS</text>
+  <text x="464" y="138" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">Pinned SHA-256 verify</text>
+  <text x="464" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#A1A1AA">into external OS cache.</text>
+  <text x="464" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#A1A1AA">~79 MiB · Rust + V8</text>
+
+  <path d="M644 142 H658" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Step 4 -->
+  <rect x="662" y="64" width="190" height="156" rx="12" fill="#0F171A" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="678" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">STATIC PARSE</text>
+  <text x="678" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Acorn DIL v2 AST</text>
+  <text x="678" y="138" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#CBD5E1">Tables, SVGs, cards,</text>
+  <text x="678" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12.5" fill="#CBD5E1">checklists &amp; images.</text>
+  <text x="678" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="700" fill="#2DD4BF">MD · JSON · HTML</text>
+</svg>

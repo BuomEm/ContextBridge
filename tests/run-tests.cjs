@@ -29,6 +29,7 @@ function copyPluginForMarketplaceSim(srcRoot, dstRoot) {
   fs.mkdirSync(dstRoot, { recursive: true });
   const includeItems = [
     'plugin.json',
+    'assets',
     '.codex-plugin',
     '.agents',
     '.claude-plugin',
