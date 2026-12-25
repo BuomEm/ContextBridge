@@ -13,7 +13,222 @@ const { readSharedUrl } = require('./reader.cjs');
 const SCRIPT_DIR = __dirname;
 const PLUGIN_ROOT = path.resolve(SCRIPT_DIR, '..');
 const DEFAULT_RELEASE_API = 'https://api.github.com/repos/BuomEm/ContextBridge/releases/latest';
+const DEFAULT_REPO_URL = 'https://github.com/BuomEm/ContextBridge';
 const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+function readUpdateConfig(cacheDir) {
+  const cfgPath = path.join(cacheDir, 'update-config.json');
+  try {
+    if (fs.existsSync(cfgPath)) {
+      const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+      if (['notify', 'auto', 'off'].includes(cfg?.mode)) return cfg.mode;
+    }
+  } catch {}
+  return 'notify';
+}
+
+function writeUpdateConfig(cacheDir, mode) {
+  if (!['notify', 'auto', 'off'].includes(mode)) {
+    throw new Error(`INVALID_UPDATE_MODE: ${mode} (expected notify, auto, or off)`);
+  }
+  fs.mkdirSync(cacheDir, { recursive: true });
+  fs.writeFileSync(path.join(cacheDir, 'update-config.json'), JSON.stringify({ mode }, null, 2) + '\n', 'utf8');
+  return mode;
+}
+
+function detectInstallHost(pluginRoot) {
+  if (fs.existsSync(path.join(pluginRoot, '.git'))) return 'git-repo';
+  const norm = path.resolve(pluginRoot).replaceAll('\\', '/').toLowerCase();
+  if (norm.includes('/.gemini/config/plugins/')) return 'antigravity';
+  if (norm.includes('/.codex/plugins/')) return 'codex';
+  if (norm.includes('/.claude/plugins/')) return 'claude';
+  return 'unknown';
+}
+
+async function fetchLatestRelease(timeoutMs = 2500) {
+  const apiUrl = process.env.CONTEXTBRIDGE_UPDATE_URL || DEFAULT_RELEASE_API;
+  const res = await fetch(apiUrl, {
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'ContextBridge-CLI' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const latestTag = typeof data?.tag_name === 'string' ? data.tag_name.trim() : '';
+  const releaseUrl = typeof data?.html_url === 'string' ? data.html_url : `${DEFAULT_REPO_URL}/releases`;
+  if (!latestTag) return null;
+  return { latestTag, releaseUrl };
+}
+
+function findSingleSubdir(parentDir) {
+  const entries = fs.readdirSync(parentDir, { withFileTypes: true }).filter((e) => e.isDirectory());
+  return entries.length === 1 ? path.join(parentDir, entries[0].name) : null;
+}
+
+async function updateAntigravityArchive(cacheDir, targetRef, pluginRoot) {
+  const isWin = process.platform === 'win32';
+  const ext = isWin ? 'zip' : 'tar.gz';
+  const archiveUrl = process.env.CONTEXTBRIDGE_ARCHIVE_URL || (
+    /^v\d/.test(targetRef)
+      ? `${DEFAULT_REPO_URL}/archive/refs/tags/${targetRef}.${ext}`
+      : `${DEFAULT_REPO_URL}/archive/refs/heads/${targetRef}.${ext}`
+  );
+  const locksRoot = path.join(cacheDir, 'locks');
+  const dlDir = path.join(cacheDir, 'downloads');
+  fs.mkdirSync(dlDir, { recursive: true });
+
+  return await withDirLock(locksRoot, 'plugin-self-update', async () => {
+    const nonce = crypto.randomBytes(4).toString('hex');
+    const partFile = path.join(dlDir, `context-bridge-${process.pid}-${nonce}.${ext}.part`);
+    const extractDir = path.join(dlDir, `cb-extract-${process.pid}-${nonce}`);
+    const parentDir = path.dirname(path.resolve(pluginRoot));
+    const stageDir = path.join(parentDir, `.context-bridge-stage-${process.pid}-${nonce}`);
+    const backupDir = path.join(parentDir, `.context-bridge-backup-${process.pid}-${nonce}`);
+
+    try {
+      const res = await fetch(archiveUrl, { redirect: 'follow', signal: AbortSignal.timeout(60000) });
+      if (!res.ok || !res.body) {
+        throw new Error(`UPDATE_DOWNLOAD_HTTP_${res.status}: ${archiveUrl}`);
+      }
+      await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(partFile));
+
+      extractArchiveSync(partFile, ext, extractDir);
+      const unpacked = findSingleSubdir(extractDir);
+      if (!unpacked) throw new Error('UPDATE_ARCHIVE_INVALID: Missing top-level plugin folder');
+
+      const stagedManifestPath = path.join(unpacked, 'plugin.json');
+      const stagedCliPath = path.join(unpacked, 'scripts', 'cli.cjs');
+      const stagedReaderPath = path.join(unpacked, 'scripts', 'reader.cjs');
+      const stagedAcornPath = path.join(unpacked, 'vendor', 'acorn.js');
+      const stagedRtPath = path.join(unpacked, 'scripts', 'runtime-manifest.json');
+      for (const req of [stagedManifestPath, stagedCliPath, stagedReaderPath, stagedAcornPath, stagedRtPath]) {
+        if (!fs.existsSync(req)) throw new Error(`UPDATE_VERIFY_FAILED: Missing ${path.relative(unpacked, req)}`);
+      }
+      const stagedPkg = JSON.parse(fs.readFileSync(stagedManifestPath, 'utf8'));
+      if (stagedPkg.name !== 'context-bridge' || !stagedPkg.version) {
+        throw new Error('UPDATE_VERIFY_FAILED: Invalid plugin.json name or version');
+      }
+      const stagedRt = JSON.parse(fs.readFileSync(stagedRtPath, 'utf8'));
+      const expectedAcorn = String(stagedRt?.acorn?.sha256 || '').toLowerCase();
+      if (expectedAcorn && sha256FileSync(stagedAcornPath) !== expectedAcorn) {
+        throw new Error('UPDATE_VERIFY_FAILED: Bundled vendor/acorn.js SHA-256 mismatch');
+      }
+
+      // Copy into same-volume stage dir before atomic directory swap
+      fs.cpSync(unpacked, stageDir, { recursive: true });
+      fs.renameSync(pluginRoot, backupDir);
+      try {
+        fs.renameSync(stageDir, pluginRoot);
+      } catch (swapErr) {
+        fs.renameSync(backupDir, pluginRoot);
+        throw swapErr;
+      }
+      fs.rmSync(backupDir, { recursive: true, force: true });
+
+      return { updated: true, host: 'antigravity', version: stagedPkg.version, ref: targetRef };
+    } finally {
+      fs.rmSync(partFile, { force: true });
+      fs.rmSync(extractDir, { recursive: true, force: true });
+      fs.rmSync(stageDir, { recursive: true, force: true });
+      if (fs.existsSync(backupDir) && !fs.existsSync(pluginRoot)) {
+        fs.renameSync(backupDir, pluginRoot);
+      } else {
+        fs.rmSync(backupDir, { recursive: true, force: true });
+      }
+    }
+  });
+}
+
+async function performUpdate(cacheDir, options = {}) {
+  const host = detectInstallHost(PLUGIN_ROOT);
+  const current = readCurrentVersion();
+  const rel = options.ref ? { latestTag: options.ref, releaseUrl: `${DEFAULT_REPO_URL}/releases` } : await fetchLatestRelease(10000);
+  if (!rel) throw new Error('UPDATE_CHECK_FAILED: Could not reach GitHub Releases API');
+
+  const isNewer = options.ref ? true : compareSemver(rel.latestTag, current) > 0;
+  if (!isNewer && !options.force) {
+    return { updated: false, host, current, latestTag: rel.latestTag, reason: 'up-to-date' };
+  }
+
+  if (host === 'git-repo') {
+    throw new Error(`UPDATE_SKIPPED_GIT_REPO: "${PLUGIN_ROOT}" is a git checkout. Run "git pull" instead.`);
+  }
+  if (host === 'codex') {
+    const cmds = [
+      ['plugin', 'marketplace', 'upgrade', 'context-bridge'],
+      ['plugin', 'remove', 'context-bridge@context-bridge'],
+      ['plugin', 'add', 'context-bridge@context-bridge'],
+    ];
+    for (const c of cmds) execFileSync('codex', c, { stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000 });
+    return { updated: true, host, previous: current, latestTag: rel.latestTag };
+  }
+  if (host === 'claude') {
+    execFileSync('claude', ['plugin', 'marketplace', 'update', 'context-bridge'], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000 });
+    execFileSync('claude', ['plugin', 'update', 'context-bridge@context-bridge'], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000 });
+    return { updated: true, host, previous: current, latestTag: rel.latestTag };
+  }
+  if (host === 'antigravity') {
+    const res = await updateAntigravityArchive(cacheDir, rel.latestTag, PLUGIN_ROOT);
+    return { ...res, previous: current, latestTag: rel.latestTag };
+  }
+  throw new Error(`UPDATE_UNSUPPORTED_LOCATION: Cannot auto-update custom path "${PLUGIN_ROOT}". Update manually from ${rel.releaseUrl}`);
+}
+
+async function runUpdateCommand(args, cacheDir) {
+  const asJson = args.includes('--json');
+  const checkOnly = args.includes('--check');
+  const force = args.includes('--force');
+  let ref = null;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--ref' && args[i + 1]) ref = args[++i];
+  }
+
+  let modeChanged = null;
+  if (args.includes('--auto')) modeChanged = writeUpdateConfig(cacheDir, 'auto');
+  else if (args.includes('--notify')) modeChanged = writeUpdateConfig(cacheDir, 'notify');
+  else if (args.includes('--off')) modeChanged = writeUpdateConfig(cacheDir, 'off');
+
+  if (modeChanged && !checkOnly && !force && !ref && args.every((a) => ['--auto', '--notify', '--off', '--json'].includes(a))) {
+    const out = { ok: true, autoUpdate: modeChanged, host: detectInstallHost(PLUGIN_ROOT), version: readCurrentVersion() };
+    process.stdout.write(asJson ? `${JSON.stringify(out, null, 2)}\n` : `ContextBridge update mode set to: ${modeChanged}\n`);
+    return 0;
+  }
+
+  const host = detectInstallHost(PLUGIN_ROOT);
+  const current = readCurrentVersion();
+  const mode = readUpdateConfig(cacheDir);
+
+  if (checkOnly) {
+    const rel = await fetchLatestRelease(10000);
+    if (!rel) throw new Error('UPDATE_CHECK_FAILED: Could not reach GitHub Releases API');
+    const updateAvailable = compareSemver(rel.latestTag, current) > 0;
+    const out = { ok: true, host, current, latestTag: rel.latestTag, updateAvailable, autoUpdate: mode, releaseUrl: rel.releaseUrl };
+    process.stdout.write(
+      asJson
+        ? `${JSON.stringify(out, null, 2)}\n`
+        : `ContextBridge Update Check: current=v${current}, latest=${rel.latestTag}, updateAvailable=${updateAvailable}, host=${host}, mode=${mode}\n`
+    );
+    return 0;
+  }
+
+  const result = await performUpdate(cacheDir, { force, ref });
+  try {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(cacheDir, 'update-check.json'),
+      JSON.stringify({ checkedAt: Date.now(), latestTag: result.latestTag, releaseUrl: `${DEFAULT_REPO_URL}/releases` }),
+      'utf8'
+    );
+  } catch {}
+  const out = { ok: true, ...result, autoUpdate: mode };
+  process.stdout.write(
+    asJson
+      ? `${JSON.stringify(out, null, 2)}\n`
+      : result.updated
+        ? `ContextBridge updated (${result.host}): v${result.previous} -> ${result.latestTag}. Start a new chat session to reload SKILL.md.\n`
+        : `ContextBridge is already up to date (v${result.current}, host=${result.host}).\n`
+  );
+  return 0;
+}
 
 function readCurrentVersion() {
   try {
@@ -35,7 +250,9 @@ function compareSemver(a, b) {
 }
 
 async function checkForUpdate(cacheDir) {
+  const mode = process.env.CONTEXTBRIDGE_AUTO_UPDATE === '1' ? 'auto' : readUpdateConfig(cacheDir);
   if (
+    mode === 'off' ||
     process.env.CONTEXTBRIDGE_OFFLINE === '1' ||
     process.env.CONTEXTBRIDGE_NO_UPDATE_CHECK === '1' ||
     process.env.CI === '1'
@@ -53,46 +270,47 @@ async function checkForUpdate(cacheDir) {
     }
   } catch {}
 
+  let latestTag = null;
+  let releaseUrl = `${DEFAULT_REPO_URL}/releases`;
   const isFresh = cached && typeof cached.checkedAt === 'number' && (Date.now() - cached.checkedAt < UPDATE_CHECK_INTERVAL_MS);
-  if (!force && isFresh) {
-    if (cached.latestTag && compareSemver(cached.latestTag, current) > 0) {
-      process.stderr.write(
-        `[ContextBridge] Update available: v${current} -> ${cached.latestTag} (${cached.releaseUrl || 'https://github.com/BuomEm/ContextBridge/releases'}). Run the agent update command to upgrade.\n`
-      );
-      return { current, latestTag: cached.latestTag, releaseUrl: cached.releaseUrl, updateAvailable: true };
+
+  if (!force && isFresh && cached.latestTag) {
+    latestTag = cached.latestTag;
+    releaseUrl = cached.releaseUrl || releaseUrl;
+  } else {
+    try {
+      const fetched = await fetchLatestRelease(2500);
+      if (!fetched) return null;
+      latestTag = fetched.latestTag;
+      releaseUrl = fetched.releaseUrl;
+      fs.mkdirSync(cacheDir, { recursive: true });
+      fs.writeFileSync(statePath, JSON.stringify({ checkedAt: Date.now(), latestTag, releaseUrl }), 'utf8');
+    } catch {
+      return null;
     }
-    return { current, latestTag: cached.latestTag || null, updateAvailable: false };
   }
 
-  const apiUrl = process.env.CONTEXTBRIDGE_UPDATE_URL || DEFAULT_RELEASE_API;
-  try {
-    const res = await fetch(apiUrl, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'ContextBridge-CLI' },
-      signal: AbortSignal.timeout(2500),
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const latestTag = typeof data?.tag_name === 'string' ? data.tag_name.trim() : '';
-    const releaseUrl = typeof data?.html_url === 'string' ? data.html_url : 'https://github.com/BuomEm/ContextBridge/releases';
-    if (!latestTag) return null;
+  const updateAvailable = compareSemver(latestTag, current) > 0;
+  if (!updateAvailable) return { current, latestTag, releaseUrl, updateAvailable: false };
 
-    fs.mkdirSync(cacheDir, { recursive: true });
-    fs.writeFileSync(
-      statePath,
-      JSON.stringify({ checkedAt: Date.now(), latestTag, releaseUrl }),
-      'utf8'
-    );
-
-    const updateAvailable = compareSemver(latestTag, current) > 0;
-    if (updateAvailable) {
-      process.stderr.write(
-        `[ContextBridge] Update available: v${current} -> ${latestTag} (${releaseUrl}). Run the agent update command to upgrade.\n`
-      );
+  if (mode === 'auto') {
+    try {
+      const res = await performUpdate(cacheDir, { force: false });
+      if (res.updated) {
+        process.stderr.write(
+          `[ContextBridge] Auto-updated (${res.host}): v${current} -> ${res.latestTag}. Start a new chat session to load updated skills.\n`
+        );
+        return { current, latestTag, releaseUrl, updateAvailable: true, autoUpdated: true };
+      }
+    } catch (err) {
+      process.stderr.write(`[ContextBridge] Auto-update failed (${err.message}); continuing with v${current}.\n`);
     }
-    return { current, latestTag, releaseUrl, updateAvailable };
-  } catch {
-    return null;
   }
+
+  process.stderr.write(
+    `[ContextBridge] Update available: v${current} -> ${latestTag} (${releaseUrl}). Run "update" to upgrade (or "update --auto" to enable auto-update).\n`
+  );
+  return { current, latestTag, releaseUrl, updateAvailable: true, autoUpdated: false };
 }
 
 function resolvePlatform() {
@@ -513,6 +731,8 @@ function printHelp() {
       'Commands:',
       '  doctor [--json] [--no-download]       Check platform, external cache, Node, Acorn, and Moli status',
       '  setup  [--all | --node-only] [--json] Pre-warm portable runtime (Node + Moli) in external cache',
+      '  update [--check | --auto | --notify | --off | --force | --ref <tag>] [--json]',
+      '                                        Check/apply plugin updates or set auto-update mode',
       '  read   <url...> [options]             Read ChatGPT or Gemini shared conversation URL(s)',
       '',
       'Read options:',
@@ -536,6 +756,10 @@ async function main() {
   const platform = resolvePlatform();
   const cacheDir = resolveCacheDir();
   const manifestInfo = loadManifest();
+
+  if (cmd === 'update') {
+    return await runUpdateCommand(argv.slice(1), cacheDir);
+  }
 
   await checkForUpdate(cacheDir);
 

@@ -342,6 +342,82 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
       assert.strictEqual(updJson.ok, true, 'Update notice must never corrupt JSON stdout');
       assert(fs.existsSync(path.join(updateCache, 'update-check.json')), 'Expected update-check.json in external cache');
       process.stdout.write('PASS: Update check emitted notice to stderr, kept stdout JSON clean, and cached state externally.\n');
+
+      // 4d. Real auto-update atomic swap test (simulated Antigravity plugin path + local zip server)
+      logStep('4d. Atomic Antigravity self-update verifies plugin.json & Acorn SHA-256 and swaps cleanly');
+      const simAgyPlugin = path.join(tempBase, '.gemini', 'config', 'plugins', 'context-bridge');
+      copyPluginForMarketplaceSim(REPO_ROOT, simAgyPlugin);
+
+      const stagedSrc = path.join(tempBase, 'fake-release-src', 'ContextBridge-99.0.0');
+      copyPluginForMarketplaceSim(REPO_ROOT, stagedSrc);
+      const fakePkgPath = path.join(stagedSrc, 'plugin.json');
+      const fakePkg = JSON.parse(fs.readFileSync(fakePkgPath, 'utf8'));
+      fakePkg.version = '99.0.0';
+      fs.writeFileSync(fakePkgPath, JSON.stringify(fakePkg, null, 2), 'utf8');
+
+      const fakeZipPath = path.join(tempBase, 'fake-release-99.zip');
+      if (IS_WIN) {
+        const zipRes = spawnSync(
+          'powershell.exe',
+          ['-NoProfile', '-Command', `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${path.dirname(stagedSrc)}', '${fakeZipPath}')`],
+          { encoding: 'utf8' }
+        );
+        assert.strictEqual(zipRes.status, 0, `Zip creation failed: ${zipRes.stderr}`);
+      } else {
+        const tarRes = spawnSync('tar', ['-czf', fakeZipPath, '-C', path.dirname(stagedSrc), '.'], { encoding: 'utf8' });
+        assert.strictEqual(tarRes.status, 0, `Tar creation failed: ${tarRes.stderr}`);
+      }
+      const fakeZipBuf = fs.readFileSync(fakeZipPath);
+      const zipSrv = http.createServer((req, res) => {
+        res.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': fakeZipBuf.length });
+        res.end(fakeZipBuf);
+      });
+      await new Promise((r) => zipSrv.listen(0, '127.0.0.1', r));
+      try {
+        const archiveUrl = `http://127.0.0.1:${zipSrv.address().port}/release.zip`;
+        const autoCfgRes = await runLauncherAsync(simAgyPlugin, ['update', '--auto', '--json'], {
+          CONTEXTBRIDGE_CACHE_DIR: updateCache,
+          CONTEXTBRIDGE_IGNORE_SYSTEM_NODE: '0',
+          PATH: process.env.PATH,
+          Path: process.env.Path,
+          CI: '',
+        });
+        assert.strictEqual(autoCfgRes.status, 0, `update --auto failed: ${autoCfgRes.stderr}`);
+
+        // Trigger doctor with auto-update enabled -> should atomically upgrade simAgyPlugin to 99.0.0!
+        const trigRes = await runLauncherAsync(simAgyPlugin, ['doctor', '--json'], {
+          CONTEXTBRIDGE_CACHE_DIR: updateCache,
+          CONTEXTBRIDGE_IGNORE_SYSTEM_NODE: '0',
+          CONTEXTBRIDGE_UPDATE_URL: updateUrl,
+          CONTEXTBRIDGE_ARCHIVE_URL: archiveUrl,
+          CONTEXTBRIDGE_FORCE_UPDATE_CHECK: '1',
+          PATH: process.env.PATH,
+          Path: process.env.Path,
+          CI: '',
+        });
+        assert.strictEqual(trigRes.status, 0, `Auto-update trigger failed: stderr=${trigRes.stderr}\nstdout=${trigRes.stdout}`);
+        assert(trigRes.stderr.includes('Auto-updated (antigravity)'), `Expected Auto-updated notice, got: ${trigRes.stderr}`);
+        const upgradedPkg = JSON.parse(fs.readFileSync(path.join(simAgyPlugin, 'plugin.json'), 'utf8'));
+        assert.strictEqual(upgradedPkg.version, '99.0.0', 'Expected plugin.json atomically upgraded to 99.0.0');
+
+        // Confirm dev .git repo refuses overwrite
+        const gitSim = path.join(tempBase, 'git-dev-sim');
+        copyPluginForMarketplaceSim(REPO_ROOT, gitSim);
+        fs.mkdirSync(path.join(gitSim, '.git'), { recursive: true });
+        const gitUpdRes = await runLauncherAsync(gitSim, ['update', '--force'], {
+          CONTEXTBRIDGE_CACHE_DIR: updateCache,
+          CONTEXTBRIDGE_IGNORE_SYSTEM_NODE: '0',
+          CONTEXTBRIDGE_UPDATE_URL: updateUrl,
+          PATH: process.env.PATH,
+          Path: process.env.Path,
+          CI: '',
+        });
+        assert.notStrictEqual(gitUpdRes.status, 0, 'update must refuse to overwrite a .git checkout');
+        assert(gitUpdRes.stderr.includes('UPDATE_SKIPPED_GIT_REPO'), `Expected UPDATE_SKIPPED_GIT_REPO, got: ${gitUpdRes.stderr}`);
+        process.stdout.write('PASS: Atomic Antigravity auto-update upgraded to 99.0.0 and .git dev checkout was safely protected.\n');
+      } finally {
+        await new Promise((r) => zipSrv.close(r));
+      }
     } finally {
       await new Promise((r) => updateSrv.close(r));
     }
