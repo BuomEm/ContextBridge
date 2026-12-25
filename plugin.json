@@ -1,9 +1,9 @@
 {
   "name": "context-bridge",
   "displayName": "ContextBridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "logo": "assets/logo.svg",
-  "description": "Read shared AI conversation and single-message URLs locally with Rich UI (DIL tables, SVG diagrams, checklists, inline images) via HTTP Direct and on-demand portable Moli fallback.",
+  "description": "Read shared ChatGPT and Gemini conversations and single answers locally with Rich UI (DIL tables, SVG diagrams, checklists, generated images, Canvas artifacts) via HTTP Direct and on-demand Moli fallback.",
   "author": {
     "name": "BuomEm",
     "url": "https://github.com/BuomEm"
@@ -11,8 +11,8 @@
   "homepage": "https://github.com/BuomEm/ContextBridge",
   "repository": "https://github.com/BuomEm/ContextBridge",
   "suggestedPrompts": [
-    "Read this ChatGPT shared link and summarize the confirmed decisions",
-    "Extract technical requirements and tables from this ChatGPT thread URL",
+    "Read this ChatGPT or Gemini shared link and summarize the confirmed decisions",
+    "Extract tables, images, and Canvas artifacts from this shared AI link",
     "Run ContextBridge doctor to check local runtime and cache status"
   ]
 }

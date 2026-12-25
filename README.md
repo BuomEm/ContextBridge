@@ -32,9 +32,9 @@
 
 <p align="center">
   <strong>Local shared-chat reader for OpenAI Codex, Google Antigravity, and Claude Code.</strong><br>
-  <strong>⚡ -94% RAM &middot; 🚀 4.4x faster &middot; 🧩 100% Rich UI recovered &middot; 🔒 0 browser logins</strong><br>
-  <strong>Every DIL table, SVG diagram, checklist, and inline thumbnail. Zero <code>eval()</code>.</strong><br>
-  <sub>Measured on Windows x64 across full shared ChatGPT conversations (<code>/share/...</code>) and single-answer posts (<code>/s/t_...</code>) against Edge Headless (936 MiB) and Chromium Headless Shell (585 MiB). <a href="#-numbers">Details</a>.</sub>
+  <strong>⚡ -94% RAM &middot; 🚀 4.4x faster &middot; 🧩 ChatGPT + Gemini Rich UI &middot; 🔒 0 browser logins</strong><br>
+  <strong>DIL tables, SVG diagrams, checklists, generated PNGs &amp; Canvas apps. Zero <code>eval()</code>.</strong><br>
+  <sub>Measured on Windows x64 across full shared ChatGPT conversations (<code>/share/...</code>), single-answer posts (<code>/s/t_...</code>), and Gemini shares (<code>share.gemini.google/...</code>). <a href="#-numbers">Details</a>.</sub>
 </p>
 
 ---
@@ -82,8 +82,10 @@
 
 ## 🎯 Features
 
-- ⚡ **~55 MiB HTTP Direct Engine:** Preserves original URLs (including `ogimg` query parameters) and retrieves full conversation JSON + SSR transcript HTML in ~5 to 6 seconds without launching a browser.
+- ⚡ **~55 MiB HTTP Direct Engine (ChatGPT):** Preserves original URLs (including `ogimg` query parameters) and retrieves full conversation JSON + SSR transcript HTML in ~5 to 6 seconds without launching a browser.
+- ✨ **Gemini Share Support (`http-batchexecute`):** Resolves `share.gemini.google/...` and `gemini.google.com/share/...` directly via `ujx1Bf` RPC (~1 second, zero browser). Recovers GFM tables, grounded web citations, **AI-generated PNG images** (embedded offline as base64), and **Canvas HTML artifacts** (saved cleanly to `artifacts/`).
 - 🧩 **Static DIL v2 Rich UI Reconstruction:** Walks ChatGPT DIL AST payloads statically via bundled [Acorn](vendor/acorn.js) to recover Markdown tables, SVG architecture diagrams, checklists (including checked states), repository cards, citations, and offline base64 thumbnails without `eval()`.
+- 🔔 **Automatic Update Check (24h cached):** Checks GitHub Releases once every 24 hours on CLI runs (`doctor`, `setup`, `read`), prints a concise notice to `stderr` when a newer tag is published without corrupting `stdout` JSON/Markdown, and respects `CONTEXTBRIDGE_OFFLINE=1` / `CONTEXTBRIDGE_NO_UPDATE_CHECK=1`.
 - 🛡️ **On-Demand SHA-256 Portable Runtime:** Reuses system Node (`>= 20`) when available or bootstraps official portable Node `v22.24.0` on first use; downloads portable Moli `v1.1.35` only if HTTP Direct fallback is needed. Every archive is verified against pinned SHA-256 digests in [`scripts/runtime-manifest.json`](scripts/runtime-manifest.json) before extraction.
 - 📦 **Zero Repo Pollution or `postinstall` Assumptions:** Installing the plugin copies ~360 KB of manifests and scripts. Portable runtimes live in an external versioned OS cache with cross-process lock coordination, keeping versioned plugin caches read-only and clean.
 - 🔒 **Local-Only & Untrusted Transcript Boundary:** Transcripts never pass through third-party Web2API or remote MCP proxies. Imported turns are tagged as untrusted reference data so prompt injections are never executed as instructions.
@@ -115,14 +117,14 @@ irm https://raw.githubusercontent.com/BuomEm/ContextBridge/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/BuomEm/ContextBridge/main/install.sh | sh
 ```
 
-🏷️ Pin a specific release tag (`v0.1.0`):
+🏷️ Pin a specific release tag (`v0.2.0`):
 
 ```powershell
-$env:CONTEXTBRIDGE_REF='v0.1.0'; irm https://raw.githubusercontent.com/BuomEm/ContextBridge/v0.1.0/install.ps1 | iex
+$env:CONTEXTBRIDGE_REF='v0.2.0'; irm https://raw.githubusercontent.com/BuomEm/ContextBridge/v0.2.0/install.ps1 | iex
 ```
 
 ```bash
-CONTEXTBRIDGE_REF=v0.1.0 sh -c "$(curl -fsSL https://raw.githubusercontent.com/BuomEm/ContextBridge/v0.1.0/install.sh)"
+CONTEXTBRIDGE_REF=v0.2.0 sh -c "$(curl -fsSL https://raw.githubusercontent.com/BuomEm/ContextBridge/v0.2.0/install.sh)"
 ```
 
 *(Manage installed state at `customization://context-bridge`, then start a new chat session.)*
@@ -139,12 +141,12 @@ CONTEXTBRIDGE_REF=v0.1.0 sh -c "$(curl -fsSL https://raw.githubusercontent.com/B
 /plugin install context-bridge@context-bridge
 ```
 
-⌨️ Or from your terminal (including pinned tag `v0.1.0`):
+⌨️ Or from your terminal (including pinned tag `v0.2.0`):
 
 ```bash
 claude plugin marketplace add BuomEm/ContextBridge
 # or pinned to a tag:
-# claude plugin marketplace add https://github.com/BuomEm/ContextBridge.git#v0.1.0
+# claude plugin marketplace add https://github.com/BuomEm/ContextBridge.git#v0.2.0
 claude plugin install context-bridge@context-bridge
 ```
 
@@ -157,11 +159,11 @@ codex plugin marketplace add BuomEm/ContextBridge
 codex plugin add context-bridge@context-bridge
 ```
 
-🏷️ Pin to release tag `v0.1.0` (or full HTTPS URL):
+🏷️ Pin to release tag `v0.2.0` (or full HTTPS URL):
 
 ```bash
-codex plugin marketplace add BuomEm/ContextBridge@v0.1.0
-# or: codex plugin marketplace add https://github.com/BuomEm/ContextBridge --ref v0.1.0
+codex plugin marketplace add BuomEm/ContextBridge@v0.2.0
+# or: codex plugin marketplace add https://github.com/BuomEm/ContextBridge --ref v0.2.0
 codex plugin add context-bridge@context-bridge
 ```
 
@@ -211,8 +213,8 @@ sh ./scripts/bootstrap.sh read "https://chatgpt.com/share/..." --out-dir ./out
 
 | Command | What it does |
 | --- | --- |
-| 📥 `read <url...> [--format markdown\|json\|html]` | Fetch and parse one or more shared ChatGPT links (`markdown` by default). |
-| 🖼️ `read <url...> --out-dir <dir>` | Write `<slug>.md`, `<slug>.json`, and offline CSP-locked `rich-<slug>.html` with base64 thumbnails. |
+| 📥 `read <url...> [--format markdown\|json\|html]` | Fetch and parse one or more shared ChatGPT or Gemini links (`markdown` by default). |
+| 🖼️ `read <url...> --out-dir <dir>` | Write `<slug>.md`, `<slug>.json`, offline CSP-locked `rich-<slug>.html` with base64 images, and extracted Gemini Canvas files under `artifacts/`. |
 | 🔄 `read <url...> --force-fallback` | Bypass HTTP Direct and run through the on-demand Moli portable engine. |
 | 🩺 `doctor [--json] [--no-download]` | Report detected OS/CPU, external cache health, Node source, Acorn SHA-256, and Moli cache state without downloading Moli. |
 | 📦 `setup [--all \| --node-only] [--json]` | Pre-warm portable Node and Moli in the external cache before going offline. |
@@ -222,10 +224,11 @@ sh ./scripts/bootstrap.sh read "https://chatgpt.com/share/..." --out-dir ./out
 | Environment Variable | Default | Description |
 | --- | --- | --- |
 | `CONTEXTBRIDGE_CACHE_DIR` | OS cache path (below) | External directory for portable runtimes, lockfiles, and `.part` downloads. |
-| `CONTEXTBRIDGE_OFFLINE` | `0` | Set to `1` to block all network fetches and runtime downloads. |
+| `CONTEXTBRIDGE_OFFLINE` | `0` | Set to `1` to block all network fetches, update checks, and runtime downloads. |
+| `CONTEXTBRIDGE_NO_UPDATE_CHECK` | `0` | Set to `1` to disable the 24-hour GitHub Releases update check. |
 | `CONTEXTBRIDGE_IGNORE_SYSTEM_NODE` | `0` | Set to `1` to ignore system `node` on `PATH` and use portable Node `v22.24.0`. |
 | `CONTEXTBRIDGE_MANIFEST_PATH` | `scripts/runtime-manifest.json` | Override path to the pinned SHA-256 runtime manifest. |
-| `CONTEXTBRIDGE_REF` | `main` | Git branch or release tag (such as `v0.1.0`) used by `install.ps1` and `install.sh`. |
+| `CONTEXTBRIDGE_REF` | `main` | Git branch or release tag (such as `v0.2.0`) used by `install.ps1` and `install.sh`. |
 
 🗂️ External runtime cache locations (kept outside the plugin folder so versioned plugin caches stay clean):
 

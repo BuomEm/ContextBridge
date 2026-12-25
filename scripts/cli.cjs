@@ -553,8 +553,10 @@ async function main() {
 }
 
 main()
-  .then((code) => process.exit(code))
+  .then((code) => {
+    process.exitCode = code;
+  })
   .catch((err) => {
     process.stderr.write(`[ContextBridge] ${err.message || err}\n`);
-    process.exit(1);
+    process.exitCode = 1;
   });
