@@ -24,7 +24,7 @@
 
 [🚀 Cài đặt](#-cài-đặt) · [📊 Số liệu](#-số-liệu) · [⚡ Cách hoạt động](#-cách-hoạt-động) · [🎯 Tính năng](#-tính-năng) · [📖 Sử dụng](#-sử-dụng) · [🔧 Cấu hình](#-cấu-hình)
 
-<sub>[English](../README.md) · **Tiếng Việt** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)</sub>
+<sub>[🇺🇸 English](../README.md) · **🇻🇳 Tiếng Việt** · [🇨🇳 简体中文](README.zh-CN.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇪🇸 Español](README.es.md)</sub>
 
 </div>
 

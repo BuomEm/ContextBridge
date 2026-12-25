@@ -24,7 +24,7 @@
 
 [🚀 설치](#-설치) · [📊 벤치마크](#-벤치마크) · [⚡ 동작 방식](#-동작-방식) · [🎯 주요 기능](#-주요-기능) · [📖 사용법](#-사용법) · [🔧 설정](#-설정)
 
-<sub>[English](../README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md)</sub>
+<sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · [🇨🇳 简体中文](README.zh-CN.md) · [🇯🇵 日本語](README.ja.md) · **🇰🇷 한국어** · [🇪🇸 Español](README.es.md)</sub>
 
 </div>
 

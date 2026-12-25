@@ -24,7 +24,7 @@
 
 [🚀 安装](#-安装) · [📊 基准数据](#-基准数据) · [⚡ 工作原理](#-工作原理) · [🎯 特性](#-特性) · [📖 使用](#-使用) · [🔧 配置](#-配置)
 
-<sub>[English](../README.md) · [Tiếng Việt](README.vi.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)</sub>
+<sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · **🇨🇳 简体中文** · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇪🇸 Español](README.es.md)</sub>
 
 </div>
 

@@ -24,7 +24,7 @@
 
 [🚀 Install](#-install) · [📊 Numbers](#-numbers) · [🔍 Before / after](#-before--after) · [⚡ How it works](#-how-it-works) · [🎯 Features](#-features) · [📖 Usage](#-usage--examples) · [🔧 Configuration](#-configuration)
 
-<sub>[Tiếng Việt](i18n/README.vi.md) · [简体中文](i18n/README.zh-CN.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Español](i18n/README.es.md)</sub>
+<sub>[🇻🇳 Tiếng Việt](i18n/README.vi.md) · [🇨🇳 简体中文](i18n/README.zh-CN.md) · [🇯🇵 日本語](i18n/README.ja.md) · [🇰🇷 한국어](i18n/README.ko.md) · [🇪🇸 Español](i18n/README.es.md)</sub>
 
 </div>
 

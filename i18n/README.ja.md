@@ -24,7 +24,7 @@
 
 [🚀 インストール](#-インストール) · [📊 ベンチマーク](#-ベンチマーク) · [⚡ 仕組み](#-仕組み) · [🎯 特徴](#-特徴) · [📖 使い方](#-使い方) · [🔧 設定](#-設定)
 
-<sub>[English](../README.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md)</sub>
+<sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · [🇨🇳 简体中文](README.zh-CN.md) · **🇯🇵 日本語** · [🇰🇷 한국어](README.ko.md) · [🇪🇸 Español](README.es.md)</sub>
 
 </div>
 
