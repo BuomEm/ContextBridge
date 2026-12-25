@@ -232,11 +232,18 @@ async function main() {
 
     // 4b. Deterministic offline parser + static DIL AST unit test
     logStep('4b. Offline transcript HTML parser & static DIL AST renderer unit check');
-    const { validateChatGptUrl, parseConversationPayload, renderDilStatic } = require(
+    const { validateChatGptUrl, validateSharedUrl, parseConversationPayload, parseGeminiBatchExecute, renderDilStatic } = require(
       path.join(installedPluginDir, 'scripts', 'reader.cjs')
     );
     const parsedUrl = validateChatGptUrl(LIVE_CHAT_URL);
     assert(parsedUrl.url.includes('ogimg=blue'), 'Must keep ogimg parameter');
+    assert.strictEqual(parsedUrl.provider, 'chatgpt');
+    const geminiShort = validateSharedUrl('https://share.gemini.google/sZ9mKuWIQVoU');
+    assert.strictEqual(geminiShort.provider, 'gemini');
+    assert.strictEqual(geminiShort.needsResolve, true);
+    const geminiDirect = validateSharedUrl('https://gemini.google.com/share/84c46a204c465ae6e2a5aee8cc312dd8');
+    assert.strictEqual(geminiDirect.provider, 'gemini');
+    assert.strictEqual(geminiDirect.shareId, '84c46a204c465ae6e2a5aee8cc312dd8');
     assert.throws(() => validateChatGptUrl('http://chatgpt.com/share/abc'), /UNSUPPORTED_PROTOCOL/);
     assert.throws(() => validateChatGptUrl('https://evil.example/share/abc'), /UNSUPPORTED_HOST/);
 
@@ -265,7 +272,35 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
     assert.strictEqual(parsedMock.ok, true);
     assert.strictEqual(parsedMock.turns.length, 2);
     assert.strictEqual(parsedMock.turns[0].ssrHtml, '<p>Hello</p>');
-    process.stdout.write('PASS: Offline URL validator, transcript parser, and static DIL renderer verified.\n');
+
+    // Offline Gemini batchexecute ujx1Bf parser check
+    const mockGeminiInner = [
+      [
+        null,
+        [
+          [
+            ['c_1', 'r_1'],
+            null,
+            [['So sánh MVNO']],
+            [[[
+              'rc_1',
+              ['| Mạng | Năm |\n| --- | --- |\n| iTel | 2019 |\n\n<FollowUp label="More?" query="More"/>'],
+              [null, [[['snippet', null, null], [1], [['https://example.com/mvno', 'MVNO News']]]]],
+            ]]],
+          ],
+        ],
+        [true, 'So sánh MVNO'],
+      ],
+    ];
+    const mockGeminiRpc = `)]}'\n\n999\n${JSON.stringify([['wrb.fr', 'ujx1Bf', JSON.stringify(mockGeminiInner), null, null, null, 'generic']])}\n`;
+    const parsedGemini = parseGeminiBatchExecute(mockGeminiRpc);
+    assert.strictEqual(parsedGemini.ok, true);
+    assert.strictEqual(parsedGemini.title, 'So sánh MVNO');
+    assert.strictEqual(parsedGemini.turns.length, 2);
+    assert(!parsedGemini.turns[1].markdown.includes('<FollowUp'), 'Must strip <FollowUp> tags');
+    assert(parsedGemini.turns[1].html.includes('<table>'), 'Must render GFM pipe table to HTML');
+    assert(parsedGemini.turns[1].markdown.includes('[MVNO News](https://example.com/mvno)'), 'Must extract grounded citation link');
+    process.stdout.write('PASS: Offline URL validator, ChatGPT & Gemini parsers, and static DIL renderer verified.\n');
 
     if (IS_CI_OFFLINE) {
       const afterCiSnapshot = snapshotTree(installedPluginDir);
