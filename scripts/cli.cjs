@@ -12,6 +12,88 @@ const { readSharedUrl } = require('./reader.cjs');
 
 const SCRIPT_DIR = __dirname;
 const PLUGIN_ROOT = path.resolve(SCRIPT_DIR, '..');
+const DEFAULT_RELEASE_API = 'https://api.github.com/repos/BuomEm/ContextBridge/releases/latest';
+const UPDATE_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+function readCurrentVersion() {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(PLUGIN_ROOT, 'plugin.json'), 'utf8'));
+    return typeof pkg.version === 'string' && pkg.version.trim() ? pkg.version.trim() : '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
+function compareSemver(a, b) {
+  const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    const diff = (pa[i] || 0) - (pb[i] || 0);
+    if (diff !== 0) return diff;
+  }
+  return 0;
+}
+
+async function checkForUpdate(cacheDir) {
+  if (
+    process.env.CONTEXTBRIDGE_OFFLINE === '1' ||
+    process.env.CONTEXTBRIDGE_NO_UPDATE_CHECK === '1' ||
+    process.env.CI === '1'
+  ) {
+    return null;
+  }
+  const current = readCurrentVersion();
+  const statePath = path.join(cacheDir, 'update-check.json');
+  const force = process.env.CONTEXTBRIDGE_FORCE_UPDATE_CHECK === '1';
+
+  let cached = null;
+  try {
+    if (fs.existsSync(statePath)) {
+      cached = JSON.parse(fs.readFileSync(statePath, 'utf8'));
+    }
+  } catch {}
+
+  const isFresh = cached && typeof cached.checkedAt === 'number' && (Date.now() - cached.checkedAt < UPDATE_CHECK_INTERVAL_MS);
+  if (!force && isFresh) {
+    if (cached.latestTag && compareSemver(cached.latestTag, current) > 0) {
+      process.stderr.write(
+        `[ContextBridge] Update available: v${current} -> ${cached.latestTag} (${cached.releaseUrl || 'https://github.com/BuomEm/ContextBridge/releases'}). Run the agent update command to upgrade.\n`
+      );
+      return { current, latestTag: cached.latestTag, releaseUrl: cached.releaseUrl, updateAvailable: true };
+    }
+    return { current, latestTag: cached.latestTag || null, updateAvailable: false };
+  }
+
+  const apiUrl = process.env.CONTEXTBRIDGE_UPDATE_URL || DEFAULT_RELEASE_API;
+  try {
+    const res = await fetch(apiUrl, {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'ContextBridge-CLI' },
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const latestTag = typeof data?.tag_name === 'string' ? data.tag_name.trim() : '';
+    const releaseUrl = typeof data?.html_url === 'string' ? data.html_url : 'https://github.com/BuomEm/ContextBridge/releases';
+    if (!latestTag) return null;
+
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(
+      statePath,
+      JSON.stringify({ checkedAt: Date.now(), latestTag, releaseUrl }),
+      'utf8'
+    );
+
+    const updateAvailable = compareSemver(latestTag, current) > 0;
+    if (updateAvailable) {
+      process.stderr.write(
+        `[ContextBridge] Update available: v${current} -> ${latestTag} (${releaseUrl}). Run the agent update command to upgrade.\n`
+      );
+    }
+    return { current, latestTag, releaseUrl, updateAvailable };
+  } catch {
+    return null;
+  }
+}
 
 function resolvePlatform() {
   if (process.env.CONTEXTBRIDGE_RESOLVED_PLATFORM) return process.env.CONTEXTBRIDGE_RESOLVED_PLATFORM;
@@ -431,7 +513,7 @@ function printHelp() {
       'Commands:',
       '  doctor [--json] [--no-download]       Check platform, external cache, Node, Acorn, and Moli status',
       '  setup  [--all | --node-only] [--json] Pre-warm portable runtime (Node + Moli) in external cache',
-      '  read   <url...> [options]             Read ChatGPT shared conversation or single-message URL(s)',
+      '  read   <url...> [options]             Read ChatGPT or Gemini shared conversation URL(s)',
       '',
       'Read options:',
       '  --format <markdown|json|html>         Output format (default: markdown)',
@@ -454,6 +536,8 @@ async function main() {
   const platform = resolvePlatform();
   const cacheDir = resolveCacheDir();
   const manifestInfo = loadManifest();
+
+  await checkForUpdate(cacheDir);
 
   if (cmd === 'doctor') {
     return runDoctor(manifestInfo, platform, cacheDir, argv.includes('--json'));

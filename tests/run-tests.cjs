@@ -313,6 +313,39 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
     assert(parsedGemini.turns[1].html.includes('<details class="canvas">'), 'Must render Canvas collapsible block');
     process.stdout.write('PASS: Offline URL validator, ChatGPT & Gemini parsers, and static DIL renderer verified.\n');
 
+    // 4c. Automatic update check (mock release server + 24h cache throttle, never corrupts stdout)
+    logStep('4c. Automatic update check notifies on stderr & caches for 24h without touching stdout');
+    const updateCache = path.join(tempBase, 'cache-update-check');
+    const mockReleaseJson = JSON.stringify({
+      tag_name: 'v99.0.0',
+      html_url: 'https://github.com/BuomEm/ContextBridge/releases/tag/v99.0.0',
+    });
+    const updateSrv = http.createServer((req, res) => {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(mockReleaseJson) });
+      res.end(mockReleaseJson);
+    });
+    await new Promise((r) => updateSrv.listen(0, '127.0.0.1', r));
+    try {
+      const updateUrl = `http://127.0.0.1:${updateSrv.address().port}/releases/latest`;
+      const updRes = await runLauncherAsync(installedPluginDir, ['doctor', '--json'], {
+        CONTEXTBRIDGE_CACHE_DIR: updateCache,
+        CONTEXTBRIDGE_IGNORE_SYSTEM_NODE: '0',
+        CONTEXTBRIDGE_UPDATE_URL: updateUrl,
+        CONTEXTBRIDGE_FORCE_UPDATE_CHECK: '1',
+        PATH: process.env.PATH,
+        Path: process.env.Path,
+        CI: '',
+      });
+      assert.strictEqual(updRes.status, 0, `Update check doctor failed: ${updRes.stderr}`);
+      assert(updRes.stderr.includes('Update available:') && updRes.stderr.includes('v99.0.0'), `Expected update notice on stderr, got: ${updRes.stderr}`);
+      const updJson = JSON.parse(updRes.stdout);
+      assert.strictEqual(updJson.ok, true, 'Update notice must never corrupt JSON stdout');
+      assert(fs.existsSync(path.join(updateCache, 'update-check.json')), 'Expected update-check.json in external cache');
+      process.stdout.write('PASS: Update check emitted notice to stderr, kept stdout JSON clean, and cached state externally.\n');
+    } finally {
+      await new Promise((r) => updateSrv.close(r));
+    }
+
     if (IS_CI_OFFLINE) {
       const afterCiSnapshot = snapshotTree(installedPluginDir);
       assert.deepStrictEqual(afterCiSnapshot, beforePluginSnapshot, 'Installed plugin directory was mutated!');
