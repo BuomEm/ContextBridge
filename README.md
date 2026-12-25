@@ -24,6 +24,8 @@
 
 [🚀 Install](#-install) · [📊 Numbers](#-numbers) · [🔍 Before / after](#-before--after) · [⚡ How it works](#-how-it-works) · [🎯 Features](#-features) · [📖 Usage](#-usage--examples) · [🔧 Configuration](#-configuration)
 
+<sub>[Tiếng Việt](i18n/README.vi.md) · [简体中文](i18n/README.zh-CN.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [Español](i18n/README.es.md)</sub>
+
 </div>
 
 <p align="center">
@@ -95,15 +97,12 @@
 
 ### 🔵 Google Antigravity (Quick Install)
 
-> 💡 GitHub strips custom `antigravity://` links in rendered READMEs, so use the CLI or one-line installer below (you can also paste `antigravity://customizations/marketplaces` into your browser or Run dialog to open the Plugins UI directly).
-
-**1. Antigravity CLI (direct GitHub link):**
-
 ```bash
 agy plugin install https://github.com/BuomEm/ContextBridge
 ```
 
-**2. One-line Quick Install (Antigravity App, IDE, or CLI without `git`):**
+<details>
+<summary>One-line install (without <code>git</code>) &amp; pinned tag <code>v0.2.0</code></summary>
 
 🪟 Windows (PowerShell):
 
@@ -117,7 +116,7 @@ irm https://raw.githubusercontent.com/BuomEm/ContextBridge/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/BuomEm/ContextBridge/main/install.sh | sh
 ```
 
-🏷️ Pin a specific release tag (`v0.2.0`):
+🏷️ Pin to release tag `v0.2.0`:
 
 ```powershell
 $env:CONTEXTBRIDGE_REF='v0.2.0'; irm https://raw.githubusercontent.com/BuomEm/ContextBridge/v0.2.0/install.ps1 | iex
@@ -129,43 +128,51 @@ CONTEXTBRIDGE_REF=v0.2.0 sh -c "$(curl -fsSL https://raw.githubusercontent.com/B
 
 *(Manage installed state at `customization://context-bridge`, then start a new chat session.)*
 
+</details>
+
 ### 🟠 Claude Code (GitHub Marketplace Link or Tag)
-
-💬 As two prompts inside Claude Code:
-
-```text
-/plugin marketplace add BuomEm/ContextBridge
-```
-
-```text
-/plugin install context-bridge@context-bridge
-```
-
-⌨️ Or from your terminal (including pinned tag `v0.2.0`):
 
 ```bash
 claude plugin marketplace add BuomEm/ContextBridge
-# or pinned to a tag:
-# claude plugin marketplace add https://github.com/BuomEm/ContextBridge.git#v0.2.0
 claude plugin install context-bridge@context-bridge
 ```
 
-### 🟢 OpenAI Codex (GitHub Marketplace Link or Tag)
+<details>
+<summary>In-app slash commands &amp; pinned tag <code>v0.2.0</code></summary>
 
-📦 Latest (`main`):
+Inside Claude Code:
+
+```text
+/plugin marketplace add BuomEm/ContextBridge
+/plugin install context-bridge@context-bridge
+```
+
+Pin to release tag `v0.2.0`:
+
+```bash
+claude plugin marketplace add https://github.com/BuomEm/ContextBridge.git#v0.2.0
+claude plugin install context-bridge@context-bridge
+```
+
+</details>
+
+### 🟢 OpenAI Codex (GitHub Marketplace Link or Tag)
 
 ```bash
 codex plugin marketplace add BuomEm/ContextBridge
 codex plugin add context-bridge@context-bridge
 ```
 
-🏷️ Pin to release tag `v0.2.0` (or full HTTPS URL):
+<details>
+<summary>Pinned tag <code>v0.2.0</code> &amp; full HTTPS URL</summary>
 
 ```bash
 codex plugin marketplace add BuomEm/ContextBridge@v0.2.0
 # or: codex plugin marketplace add https://github.com/BuomEm/ContextBridge --ref v0.2.0
 codex plugin add context-bridge@context-bridge
 ```
+
+</details>
 
 Start a new thread so the `context-bridge` skill loads.
 
