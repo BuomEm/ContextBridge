@@ -43,8 +43,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark-dark.svg">
-    <img src="../assets/benchmark.svg" width="880" alt="So sánh RAM riêng đỉnh và thời gian chạy giữa ContextBridge HTTP Direct (55 MiB, 5.7s), Moli JS (79 MiB, 12.7s) và Chromium/Edge Headless (228-936 MiB).">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/vi/benchmark-dark.svg">
+    <img src="../assets/i18n/vi/benchmark.svg" width="880" alt="So sánh RAM riêng đỉnh và thời gian chạy giữa ContextBridge HTTP Direct (55 MiB, 5.7s), Moli JS (79 MiB, 12.7s) và Chromium/Edge Headless (228-936 MiB).">
   </picture>
 </p>
 
@@ -52,8 +52,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/before-after-dark.svg">
-    <img src="../assets/before-after.svg" width="880" alt="So sánh trước và sau khi dùng ContextBridge.">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/vi/before-after-dark.svg">
+    <img src="../assets/i18n/vi/before-after.svg" width="880" alt="So sánh trước và sau khi dùng ContextBridge.">
   </picture>
 </p>
 
@@ -61,8 +61,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/pipeline-dark.svg">
-    <img src="../assets/pipeline.svg" width="880" alt="Quy trình 4 bước: HTTP Direct, Retry Headers, Moli Portable JS và Acorn DIL v2 AST.">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/vi/pipeline-dark.svg">
+    <img src="../assets/i18n/vi/pipeline.svg" width="880" alt="Quy trình 4 bước: HTTP Direct, Retry Headers, Moli Portable JS và Acorn DIL v2 AST.">
   </picture>
 </p>
 

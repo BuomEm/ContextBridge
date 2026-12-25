@@ -22,7 +22,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Marketplace-D97757?style=flat-square&logo=anthropic&logoColor=white&labelColor=0F172A)](#-claude-code)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-F59E0B?style=flat-square&labelColor=0F172A)](#-설치)
 
-[🚀 설치](#-설치) · [📊 벤치마크](#-벤치마크) · [⚡ 동작 방식](#-동작-방식) · [🎯 주요 기능](#-주요-기능) · [📖 사용법](#-사용법) · [🔧 설정](#-설정)
+[🚀 설치](#-설치) · [📊 벤치마크](#-벤치마크) · [🔍 비교](#-전--후-비교) · [⚡ 동작 방식](#-동작-방식) · [🎯 주요 기능](#-주요-기능) · [📖 사용법](#-사용법) · [🔧 설정](#-설정)
 
 <sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · [🇨🇳 简体中文](README.zh-CN.md) · [🇯🇵 日本語](README.ja.md) · **🇰🇷 한국어** · [🇪🇸 Español](README.es.md)</sub>
 
@@ -43,8 +43,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark-dark.svg">
-    <img src="../assets/benchmark.svg" width="880" alt="메모리 및 실행 시간 비교">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ko/benchmark-dark.svg">
+    <img src="../assets/i18n/ko/benchmark.svg" width="880" alt="메모리 및 실행 시간 비교">
+  </picture>
+</p>
+
+## 🔍 전 / 후 비교
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ko/before-after-dark.svg">
+    <img src="../assets/i18n/ko/before-after.svg" width="880" alt="ContextBridge 사용 전후 비교">
   </picture>
 </p>
 
@@ -52,8 +61,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/pipeline-dark.svg">
-    <img src="../assets/pipeline.svg" width="880" alt="ContextBridge 4단계 파이프라인">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ko/pipeline-dark.svg">
+    <img src="../assets/i18n/ko/pipeline.svg" width="880" alt="ContextBridge 4단계 파이프라인">
   </picture>
 </p>
 

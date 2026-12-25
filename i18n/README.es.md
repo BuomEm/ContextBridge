@@ -22,7 +22,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Marketplace-D97757?style=flat-square&logo=anthropic&logoColor=white&labelColor=0F172A)](#-claude-code)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-F59E0B?style=flat-square&labelColor=0F172A)](#-instalar)
 
-[🚀 Instalar](#-instalar) · [📊 Números](#-números) · [⚡ Cómo funciona](#-cómo-funciona) · [🎯 Características](#-características) · [📖 Uso](#-uso) · [🔧 Configuración](#-configuración)
+[🚀 Instalar](#-instalar) · [📊 Números](#-números) · [🔍 Antes / después](#-antes--después) · [⚡ Cómo funciona](#-cómo-funciona) · [🎯 Características](#-características) · [📖 Uso](#-uso) · [🔧 Configuración](#-configuración)
 
 <sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · [🇨🇳 简体中文](README.zh-CN.md) · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · **🇪🇸 Español**</sub>
 
@@ -43,8 +43,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark-dark.svg">
-    <img src="../assets/benchmark.svg" width="880" alt="Comparativa de RAM y tiempo de ejecución">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/es/benchmark-dark.svg">
+    <img src="../assets/i18n/es/benchmark.svg" width="880" alt="Comparativa de RAM y tiempo de ejecución">
+  </picture>
+</p>
+
+## 🔍 Antes / después
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/es/before-after-dark.svg">
+    <img src="../assets/i18n/es/before-after.svg" width="880" alt="Comparación antes y después con ContextBridge">
   </picture>
 </p>
 
@@ -52,8 +61,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/pipeline-dark.svg">
-    <img src="../assets/pipeline.svg" width="880" alt="Pipeline de 4 etapas de ContextBridge">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/es/pipeline-dark.svg">
+    <img src="../assets/i18n/es/pipeline.svg" width="880" alt="Pipeline de 4 etapas de ContextBridge">
   </picture>
 </p>
 

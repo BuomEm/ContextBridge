@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" width="880" height="356">
+  <rect x="2" y="2" width="876" height="352" rx="16" fill="#FAF9F5" stroke="#D4D4D8" stroke-width="2"/>
+
+  <rect x="24" y="24" width="404" height="308" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <rect x="44" y="42" width="205" height="24" rx="6" fill="#FEF3C7"/>
+  <text x="54" y="59" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">CONTEXTBRIDGE なし</text>
+  <text x="44" y="92" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">1. 既定の curl / エージェント Web ツール</text>
+  <rect x="44" y="104" width="364" height="62" rx="8" fill="#F4F4F5"/>
+  <text x="56" y="127" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#52525B">&lt;meta property="og:title"</text>
+  <text x="56" y="146" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#B45309">      content="Check out this chat"&gt;</text>
+  <text x="44" y="186" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#71717A">2.8 KB のプレビューのみ · 0 件 · 表 0</text>
+
+  <text x="44" y="220" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">2. ヘッドレスブラウザの innerText</text>
+  <rect x="44" y="232" width="364" height="64" rx="8" fill="#F4F4F5"/>
+  <text x="56" y="254" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#52525B">936 MiB RAM · 起動 25-53 秒</text>
+  <text x="56" y="274" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#B45309">表が崩れる · チェックリスト空 · SVG 消失</text>
+  <text x="44" y="315" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#71717A">UI 文字 (&quot;CopySelect text&quot;) が本文に混入</text>
+
+  <rect x="452" y="24" width="404" height="308" rx="12" fill="#FFFFFF" stroke="#0D7A68" stroke-width="2"/>
+  <rect x="472" y="42" width="180" height="24" rx="6" fill="#CCFBF1"/>
+  <text x="482" y="59" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F766E">CONTEXTBRIDGE あり</text>
+  <text x="472" y="92" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">Sec-Fetch-Dest: document + 静的 DIL AST</text>
+  <rect x="472" y="104" width="364" height="192" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="486" y="127" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">&gt; エンジン: http-direct · 55 MiB · 5.7s</text>
+  <text x="486" y="148" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#18181B">&gt; メッセージ: 6 (user 3 / assistant 3)</text>
+  <text x="486" y="169" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#18181B">&gt; Rich UI: 表 13 · 画像 11 · SVG 2</text>
+  <text x="486" y="196" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">| 構成          | レイテンシ | 優先度   |</text>
+  <text x="486" y="215" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">| Redis キャッシュ | 低 (~1ms)  | `[P0]`   |</text>
+  <text x="486" y="242" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#0D7A68">- [x] インデックス   - [x] TLS 有効化</text>
+  <text x="486" y="263" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">- [ ] レート制限     &gt; [SVG 図: 5 ノード]</text>
+  <text x="486" y="284" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" fill="#475569">信頼されない参照データ境界 · eval() ゼロ</text>
+  <text x="472" y="315" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="600" fill="#0D7A68">Markdown・JSON・CSP 隔離オフライン HTML</text>
+</svg>

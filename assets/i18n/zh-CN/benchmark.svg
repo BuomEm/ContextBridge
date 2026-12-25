@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 368" width="880" height="368">
+  <rect x="2" y="2" width="876" height="364" rx="16" fill="#FAF9F5" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700" fill="#18181B">峰值私有内存与耗时（2 个真实 ChatGPT 富界面链接）</text>
+  <text x="32" y="65" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#52525B">Windows x64 实测：6 轮对话 (/share/...) + 单条回复 (/s/t_...)，含 DIL 解析与离线图片内嵌。</text>
+
+  <text x="32" y="110" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700" fill="#0D7A68">ContextBridge · HTTP 直连 + DIL</text>
+  <rect x="295" y="93" width="28" height="24" rx="5" fill="#0D7A68"/>
+  <text x="333" y="110" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0D7A68">55 MiB · 5.7s (-94% 内存，默认)</text>
+
+  <text x="32" y="152" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="600" fill="#18181B">ContextBridge · Moli v1.1.35 JS</text>
+  <rect x="295" y="135" width="40" height="24" rx="5" fill="#14B8A6"/>
+  <text x="345" y="152" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="600" fill="#18181B">79 MiB · 12.7s (-92% 内存，按需回退)</text>
+
+  <text x="32" y="194" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#3F3F46">Chromium Headless Shell (无 JS)</text>
+  <rect x="295" y="177" width="115" height="24" rx="5" fill="#A1A1AA"/>
+  <text x="420" y="194" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#3F3F46">228 MiB · 14.9s</text>
+
+  <text x="32" y="236" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#3F3F46">Chromium Headless Shell (DOM UI)</text>
+  <rect x="295" y="219" width="295" height="24" rx="5" fill="#71717A"/>
+  <text x="600" y="236" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#3F3F46">585 MiB · 52.9s</text>
+
+  <text x="32" y="278" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#3F3F46">Edge Headless (Playwright)</text>
+  <rect x="295" y="261" width="470" height="24" rx="5" fill="#3F3F46"/>
+  <text x="774" y="278" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#3F3F46">936 MiB</text>
+
+  <line x1="32" y1="308" x2="848" y2="308" stroke="#E4E4E7" stroke-width="1.5"/>
+  <text x="32" y="338" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="600" fill="#18181B">完全一致：7/7 轮对话 · 4/4 DIL · 18/18 表格 · 13/13 离线图片 · 4/4 SVG · 22/22 复选框</text>
+</svg>

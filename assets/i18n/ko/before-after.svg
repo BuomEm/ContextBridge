@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" width="880" height="356">
+  <rect x="2" y="2" width="876" height="352" rx="16" fill="#FAF9F5" stroke="#D4D4D8" stroke-width="2"/>
+
+  <rect x="24" y="24" width="404" height="308" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <rect x="44" y="42" width="205" height="24" rx="6" fill="#FEF3C7"/>
+  <text x="54" y="59" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#92400E">CONTEXTBRIDGE 없음</text>
+  <text x="44" y="92" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">1. 기본 curl / 에이전트 웹 도구</text>
+  <rect x="44" y="104" width="364" height="62" rx="8" fill="#F4F4F5"/>
+  <text x="56" y="127" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#52525B">&lt;meta property="og:title"</text>
+  <text x="56" y="146" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" fill="#B45309">      content="Check out this chat"&gt;</text>
+  <text x="44" y="186" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#71717A">2.8 KB 미리보기만 반환 · 메시지 0 · 표 0</text>
+
+  <text x="44" y="220" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">2. 헤드리스 브라우저 innerText</text>
+  <rect x="44" y="232" width="364" height="64" rx="8" fill="#F4F4F5"/>
+  <text x="56" y="254" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#52525B">936 MiB RAM · 시작 25-53초</text>
+  <text x="56" y="274" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#B45309">표 깨짐 · 체크리스트 &quot;/11&quot; 비어 있음 · SVG 손실</text>
+  <text x="44" y="315" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#71717A">UI 버튼 텍스트 (&quot;CopySelect text&quot;) 혼입</text>
+
+  <rect x="452" y="24" width="404" height="308" rx="12" fill="#FFFFFF" stroke="#0D7A68" stroke-width="2"/>
+  <rect x="472" y="42" width="180" height="24" rx="6" fill="#CCFBF1"/>
+  <text x="482" y="59" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0F766E">CONTEXTBRIDGE 사용</text>
+  <text x="472" y="92" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="14.5" font-weight="700" fill="#18181B">Sec-Fetch-Dest: document + 정적 DIL AST</text>
+  <rect x="472" y="104" width="364" height="192" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+  <text x="486" y="127" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">&gt; 엔진: http-direct · 55 MiB · 5.7s</text>
+  <text x="486" y="148" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#18181B">&gt; 메시지: 6 (user 3 / assistant 3)</text>
+  <text x="486" y="169" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#18181B">&gt; Rich UI: 표 13 · 이미지 11 · SVG 2</text>
+  <text x="486" y="196" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">| 옵션          | 지연시간   | 우선순위 |</text>
+  <text x="486" y="215" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">| Redis 캐시    | 낮음(~1ms) | `[P0]`   |</text>
+  <text x="486" y="242" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#0D7A68">- [x] 인덱스 추가    - [x] TLS 활성화</text>
+  <text x="486" y="263" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#334155">- [ ] 요청 제한      &gt; [SVG 다이어그램: 5 노드]</text>
+  <text x="486" y="284" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" fill="#475569">신뢰할 수 없는 참조 데이터 경계 · eval() 0</text>
+  <text x="472" y="315" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" font-weight="600" fill="#0D7A68">Markdown, JSON 또는 오프라인 CSP 격리 HTML</text>
+</svg>

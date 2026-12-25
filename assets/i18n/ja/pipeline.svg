@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250">
+  <rect x="2" y="2" width="876" height="246" rx="16" fill="#FAF9F5" stroke="#D4D4D8" stroke-width="2"/>
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#18181B">最初に成功した段階で停止。HTTP で足りればブラウザは落としません。</text>
+
+  <rect x="28" y="64" width="192" height="156" rx="12" fill="#FFFFFF" stroke="#0D7A68" stroke-width="2"/>
+  <text x="44" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">第1段 · 既定</text>
+  <text x="44" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#18181B">HTTP Direct</text>
+  <text x="44" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">Sec-Fetch-Dest: document</text>
+  <text x="44" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">ogimg パラメータを保持。</text>
+  <text x="44" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">~55 MiB · バイナリ 0</text>
+
+  <path d="M224 142 H238" stroke="#71717A" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="242" y="64" width="184" height="156" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="258" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#52525B">第2段 · 再試行</text>
+  <text x="258" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#18181B">完全ナビヘッダー</text>
+  <text x="258" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">プレビュー meta が返った</text>
+  <text x="258" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">場合のみ 1 回再試行。</text>
+  <text x="258" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#52525B">第1段失敗時のみ</text>
+
+  <path d="M430 142 H444" stroke="#71717A" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="448" y="64" width="192" height="156" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.5"/>
+  <text x="464" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#52525B">第3段 · 予備</text>
+  <text x="464" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#18181B">Moli Portable JS</text>
+  <text x="464" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">SHA-256 固定検証後に</text>
+  <text x="464" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">外部キャッシュへ保存。</text>
+  <text x="464" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#52525B">~79 MiB · Rust + V8</text>
+
+  <path d="M644 142 H658" stroke="#0D7A68" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="662" y="64" width="190" height="156" rx="12" fill="#F0FDFA" stroke="#0D7A68" stroke-width="2"/>
+  <text x="678" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">静的解析</text>
+  <text x="678" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#18181B">Acorn DIL v2 AST</text>
+  <text x="678" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">表・SVG・カード・</text>
+  <text x="678" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#3F3F46">チェックリスト・画像。</text>
+  <text x="678" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0D7A68">MD · JSON · HTML</text>
+</svg>

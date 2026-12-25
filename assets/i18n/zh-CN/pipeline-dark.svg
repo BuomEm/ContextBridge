@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250">
+  <rect x="2" y="2" width="876" height="246" rx="16" fill="#12151B" stroke="#27272A" stroke-width="2"/>
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#F4F4F5">命中即停。只要 HTTP 可用，绝不下载浏览器。</text>
+
+  <rect x="28" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="44" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">第 1 级 · 默认</text>
+  <text x="44" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">HTTP 直连</text>
+  <text x="44" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">Sec-Fetch-Dest: document</text>
+  <text x="44" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">保留原始 ogimg 参数。</text>
+  <text x="44" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">~55 MiB · 0 二进制</text>
+
+  <path d="M224 142 H238" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="242" y="64" width="184" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="258" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A1A1AA">第 2 级 · 重试</text>
+  <text x="258" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">完整导航请求头</text>
+  <text x="258" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">若边缘节点仅返回预览</text>
+  <text x="258" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">元数据，则重试一次。</text>
+  <text x="258" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#A1A1AA">仅第 1 级失败时</text>
+
+  <path d="M430 142 H444" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="448" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="464" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A1A1AA">第 3 级 · 回退</text>
+  <text x="464" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Moli 便携 JS</text>
+  <text x="464" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">SHA-256 固定校验</text>
+  <text x="464" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">下载至外部系统缓存。</text>
+  <text x="464" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#A1A1AA">~79 MiB · Rust + V8</text>
+
+  <path d="M644 142 H658" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="662" y="64" width="190" height="156" rx="12" fill="#0F171A" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="678" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">静态解析</text>
+  <text x="678" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Acorn DIL v2 AST</text>
+  <text x="678" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">表格、SVG、卡片、</text>
+  <text x="678" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">复选框与离线图片。</text>
+  <text x="678" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">MD · JSON · HTML</text>
+</svg>

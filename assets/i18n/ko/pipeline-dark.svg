@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250">
+  <rect x="2" y="2" width="876" height="246" rx="16" fill="#12151B" stroke="#27272A" stroke-width="2"/>
+  <text x="32" y="40" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="17" font-weight="700" fill="#F4F4F5">처음 성공하는 단계에서 멈춥니다. HTTP로 되면 브라우저를 받지 않습니다.</text>
+
+  <rect x="28" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="44" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">1단계 · 기본</text>
+  <text x="44" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">HTTP Direct</text>
+  <text x="44" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">Sec-Fetch-Dest: document</text>
+  <text x="44" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">ogimg 쿼리를 그대로 유지.</text>
+  <text x="44" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">~55 MiB · 바이너리 0</text>
+
+  <path d="M224 142 H238" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="242" y="64" width="184" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="258" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A1A1AA">2단계 · 재시도</text>
+  <text x="258" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">전체 내비 헤더</text>
+  <text x="258" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">미리보기 메타만 반환된</text>
+  <text x="258" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">경우 1회 재시도.</text>
+  <text x="258" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#A1A1AA">1단계 실패 시만</text>
+
+  <path d="M430 142 H444" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="448" y="64" width="192" height="156" rx="12" fill="#181C24" stroke="#27272A" stroke-width="1.5"/>
+  <text x="464" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#A1A1AA">3단계 · 대체</text>
+  <text x="464" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Moli Portable JS</text>
+  <text x="464" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">SHA-256 고정 검증 후</text>
+  <text x="464" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">외부 OS 캐시에 저장.</text>
+  <text x="464" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" fill="#A1A1AA">~79 MiB · Rust + V8</text>
+
+  <path d="M644 142 H658" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/>
+
+  <rect x="662" y="64" width="190" height="156" rx="12" fill="#0F171A" stroke="#2DD4BF" stroke-width="2"/>
+  <text x="678" y="90" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">정적 파싱</text>
+  <text x="678" y="114" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="15" font-weight="700" fill="#F4F4F5">Acorn DIL v2 AST</text>
+  <text x="678" y="138" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">표, SVG, 카드,</text>
+  <text x="678" y="158" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12" fill="#CBD5E1">체크리스트 및 이미지.</text>
+  <text x="678" y="198" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2DD4BF">MD · JSON · HTML</text>
+</svg>

@@ -22,7 +22,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Marketplace-D97757?style=flat-square&logo=anthropic&logoColor=white&labelColor=0F172A)](#-claude-code)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-F59E0B?style=flat-square&labelColor=0F172A)](#-インストール)
 
-[🚀 インストール](#-インストール) · [📊 ベンチマーク](#-ベンチマーク) · [⚡ 仕組み](#-仕組み) · [🎯 特徴](#-特徴) · [📖 使い方](#-使い方) · [🔧 設定](#-設定)
+[🚀 インストール](#-インストール) · [📊 ベンチマーク](#-ベンチマーク) · [🔍 比較](#-ビフォー--アフター) · [⚡ 仕組み](#-仕組み) · [🎯 特徴](#-特徴) · [📖 使い方](#-使い方) · [🔧 設定](#-設定)
 
 <sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · [🇨🇳 简体中文](README.zh-CN.md) · **🇯🇵 日本語** · [🇰🇷 한국어](README.ko.md) · [🇪🇸 Español](README.es.md)</sub>
 
@@ -43,8 +43,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark-dark.svg">
-    <img src="../assets/benchmark.svg" width="880" alt="メモリ使用量と実行時間の比較">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ja/benchmark-dark.svg">
+    <img src="../assets/i18n/ja/benchmark.svg" width="880" alt="メモリ使用量と実行時間の比較">
+  </picture>
+</p>
+
+## 🔍 ビフォー / アフター
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ja/before-after-dark.svg">
+    <img src="../assets/i18n/ja/before-after.svg" width="880" alt="ContextBridge 使用前後の比較">
   </picture>
 </p>
 
@@ -52,8 +61,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/pipeline-dark.svg">
-    <img src="../assets/pipeline.svg" width="880" alt="ContextBridge の4段階パイプライン">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/ja/pipeline-dark.svg">
+    <img src="../assets/i18n/ja/pipeline.svg" width="880" alt="ContextBridge の4段階パイプライン">
   </picture>
 </p>
 

@@ -22,7 +22,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Marketplace-D97757?style=flat-square&logo=anthropic&logoColor=white&labelColor=0F172A)](#-claude-code)
 [![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-F59E0B?style=flat-square&labelColor=0F172A)](#-安装)
 
-[🚀 安装](#-安装) · [📊 基准数据](#-基准数据) · [⚡ 工作原理](#-工作原理) · [🎯 特性](#-特性) · [📖 使用](#-使用) · [🔧 配置](#-配置)
+[🚀 安装](#-安装) · [📊 基准数据](#-基准数据) · [🔍 对比](#-使用前后对比) · [⚡ 工作原理](#-工作原理) · [🎯 特性](#-特性) · [📖 使用](#-使用) · [🔧 配置](#-配置)
 
 <sub>[🇺🇸 English](../README.md) · [🇻🇳 Tiếng Việt](README.vi.md) · **🇨🇳 简体中文** · [🇯🇵 日本語](README.ja.md) · [🇰🇷 한국어](README.ko.md) · [🇪🇸 Español](README.es.md)</sub>
 
@@ -43,8 +43,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/benchmark-dark.svg">
-    <img src="../assets/benchmark.svg" width="880" alt="ContextBridge 与无头浏览器的内存与耗时对比">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/zh-CN/benchmark-dark.svg">
+    <img src="../assets/i18n/zh-CN/benchmark.svg" width="880" alt="ContextBridge 与无头浏览器的内存与耗时对比">
+  </picture>
+</p>
+
+## 🔍 使用前后对比
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/zh-CN/before-after-dark.svg">
+    <img src="../assets/i18n/zh-CN/before-after.svg" width="880" alt="使用 ContextBridge 前后的效果对比">
   </picture>
 </p>
 
@@ -52,8 +61,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="../assets/pipeline-dark.svg">
-    <img src="../assets/pipeline.svg" width="880" alt="ContextBridge 四级读取管线">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/i18n/zh-CN/pipeline-dark.svg">
+    <img src="../assets/i18n/zh-CN/pipeline.svg" width="880" alt="ContextBridge 四级读取管线">
   </picture>
 </p>
 

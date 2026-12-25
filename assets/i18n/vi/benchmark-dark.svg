@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 368" width="880" height="368">
+  <rect x="2" y="2" width="876" height="364" rx="16" fill="#12151B" stroke="#27272A" stroke-width="2"/>
+  <text x="32" y="42" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="18.5" font-weight="700" fill="#F4F4F5">RAM riêng đỉnh &amp; Thời gian chạy (2 link ChatGPT Rich UI thực tế)</text>
+  <text x="32" y="65" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="12.5" fill="#A1A1AA">Đo trên Windows x64: hội thoại 6 lượt (/share/...) + 1 câu trả lời (/s/t_...), gồm phân tích DIL &amp; nhúng ảnh ngoại tuyến.</text>
+
+  <text x="32" y="110" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="700" fill="#2DD4BF">ContextBridge · HTTP Direct + DIL</text>
+  <rect x="295" y="93" width="28" height="24" rx="5" fill="#2DD4BF"/>
+  <text x="333" y="110" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="700" fill="#2DD4BF">55 MiB · 5.7s (-94% RAM, mặc định)</text>
+
+  <text x="32" y="152" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" font-weight="600" fill="#F4F4F5">ContextBridge · Moli v1.1.35 JS</text>
+  <rect x="295" y="135" width="40" height="24" rx="5" fill="#0D9488"/>
+  <text x="345" y="152" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="600" fill="#F4F4F5">79 MiB · 12.7s (-92% RAM, dự phòng)</text>
+
+  <text x="32" y="194" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#CBD5E1">Chromium Headless Shell (tắt JS)</text>
+  <rect x="295" y="177" width="115" height="24" rx="5" fill="#52525B"/>
+  <text x="420" y="194" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#CBD5E1">228 MiB · 14.9s</text>
+
+  <text x="32" y="236" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#CBD5E1">Chromium Headless Shell (DOM UI)</text>
+  <rect x="295" y="219" width="295" height="24" rx="5" fill="#3F3F46"/>
+  <text x="600" y="236" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#CBD5E1">585 MiB · 52.9s</text>
+
+  <text x="32" y="278" font-family="system-ui, -apple-system, Segoe UI, Noto Sans, sans-serif" font-size="13.5" fill="#CBD5E1">Edge Headless (Playwright)</text>
+  <rect x="295" y="261" width="470" height="24" rx="5" fill="#71717A"/>
+  <text x="774" y="278" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" fill="#CBD5E1">936 MiB</text>
+
+  <line x1="32" y1="308" x2="848" y2="308" stroke="#27272A" stroke-width="1.5"/>
+  <text x="32" y="338" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" font-weight="600" fill="#F4F4F5">Khớp 100%:  7/7 lượt  ·  4/4 DIL  ·  18/18 bảng  ·  13/13 ảnh ngoại tuyến  ·  4/4 SVG  ·  22/22 checkbox</text>
+</svg>
