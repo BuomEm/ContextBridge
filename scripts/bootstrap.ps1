@@ -28,6 +28,17 @@ function Get-CacheRoot {
   return (Join-Path $HOME 'AppData\Local\ContextBridge')
 }
 
+function Get-Sha256Hex([string]$FilePath) {
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  $stream = [System.IO.File]::OpenRead($FilePath)
+  try {
+    return ([System.BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '').ToLowerInvariant()
+  } finally {
+    $stream.Dispose()
+    $sha.Dispose()
+  }
+}
+
 $Platform = Get-PlatformKey
 $CacheRoot = Get-CacheRoot
 $MinMajor = [int]$Manifest.minSystemNodeMajor
@@ -113,8 +124,8 @@ function Ensure-PortableNode([bool]$NoDownload) {
       throw "DOWNLOAD_FAILED: Unable to download Node from $($info.Entry.url): $($_.Exception.Message)"
     }
 
-    $expected = $info.Entry.sha256.ToLower()
-    $actual = (Get-FileHash -LiteralPath $partFile -Algorithm SHA256).Hash.ToLower()
+    $expected = $info.Entry.sha256.ToLowerInvariant()
+    $actual = Get-Sha256Hex -FilePath $partFile
     if ($actual -ne $expected) {
       Remove-Item -LiteralPath $partFile -Force -ErrorAction SilentlyContinue
       throw "CHECKSUM_MISMATCH: Node archive SHA-256 mismatch (expected $expected, got $actual)"
