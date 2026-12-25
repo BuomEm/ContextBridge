@@ -1,0 +1,6 @@
+.tmp/
+tmp/
+*.log
+*.part
+.DS_Store
+Thumbs.db

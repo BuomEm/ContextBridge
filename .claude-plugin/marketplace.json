@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "context-bridge",
+  "description": "Local reader for shared AI conversation and single-message links with Rich UI extraction.",
+  "owner": {
+    "name": "BuomEm",
+    "url": "https://github.com/BuomEm"
+  },
+  "plugins": [
+    {
+      "name": "context-bridge",
+      "version": "0.1.0",
+      "description": "Read shared AI conversation and single-message URLs locally with Rich UI via HTTP Direct and on-demand portable Moli fallback.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/BuomEm/ContextBridge",
+      "repository": "https://github.com/BuomEm/ContextBridge",
+      "license": "MIT"
+    }
+  ]
+}

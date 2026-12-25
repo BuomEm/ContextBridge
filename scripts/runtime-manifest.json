@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "minSystemNodeMajor": 20,
+  "acorn": {
+    "path": "vendor/acorn.js",
+    "license": "vendor/ACORN-LICENSE",
+    "sha256": "840268a5cb67a29a8a1e69db9fd1ed42bcb21f0ba9946c23e557c108247960dc"
+  },
+  "node": {
+    "version": "v22.24.0",
+    "platforms": {
+      "win-x64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+        "sha256": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+        "archive": "zip",
+        "bin": "node-v22.24.0-win-x64/node.exe"
+      },
+      "win-arm64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-arm64.zip",
+        "sha256": "05f458a6f16a9f035b1ee8e007416892b081fc3e3ce89f8f60feba99a8efae61",
+        "archive": "zip",
+        "bin": "node-v22.24.0-win-arm64/node.exe"
+      },
+      "darwin-arm64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz",
+        "sha256": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b",
+        "archive": "tar.gz",
+        "bin": "node-v22.24.0-darwin-arm64/bin/node"
+      },
+      "darwin-x64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+        "sha256": "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741",
+        "archive": "tar.gz",
+        "bin": "node-v22.24.0-darwin-x64/bin/node"
+      },
+      "linux-x64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz",
+        "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463",
+        "archive": "tar.gz",
+        "bin": "node-v22.24.0-linux-x64/bin/node"
+      },
+      "linux-arm64": {
+        "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz",
+        "sha256": "c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85",
+        "archive": "tar.gz",
+        "bin": "node-v22.24.0-linux-arm64/bin/node"
+      }
+    }
+  },
+  "moli": {
+    "version": "v1.1.35",
+    "platforms": {
+      "win-x64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-x86_64-pc-windows-msvc.zip",
+        "sha256": "301b89a72e334bd6aa1673aca2324d817bd6f50db8e9c41a924ed8b223e54862",
+        "archive": "zip",
+        "exe": "moli.exe"
+      },
+      "win-arm64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-aarch64-pc-windows-msvc.zip",
+        "sha256": "4eb6f4a3233644afb69e3663d02784b5e66d0d98eb990b0a513bed7d21315e53",
+        "archive": "zip",
+        "exe": "moli.exe"
+      },
+      "darwin-arm64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-aarch64-apple-darwin.tar.gz",
+        "sha256": "ecf4d74bfef27025376b2682b0a84b92ca82251b9c43a44f519b42620fe60dae",
+        "archive": "tar.gz",
+        "exe": "moli"
+      },
+      "darwin-x64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-x86_64-apple-darwin.tar.gz",
+        "sha256": "94a5b2e43ace566524c18c8d41ed793d9178d324d6c860644164112c436775e3",
+        "archive": "tar.gz",
+        "exe": "moli"
+      },
+      "linux-x64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "e159031746519639418e8f608d7fd5eb87000832e8298bdd3ba1896f106b7df0",
+        "archive": "tar.gz",
+        "exe": "moli"
+      },
+      "linux-arm64": {
+        "url": "https://github.com/lexmount/moli/releases/download/v1.1.35/moli-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "9145a555f9cc2134d50cd3df8fe05a2cef3d83306a61341eb1a328ee185e3453",
+        "archive": "tar.gz",
+        "exe": "moli"
+      }
+    }
+  }
+}
