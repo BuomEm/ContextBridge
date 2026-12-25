@@ -17,6 +17,10 @@
     "developerName": "BuomEm",
     "category": "Productivity",
     "capabilities": [],
+    "composerIcon": "./assets/logo.svg",
+    "composerIconDark": "./assets/logo-dark.svg",
+    "logo": "./assets/logo.svg",
+    "logoDark": "./assets/logo-dark.svg",
     "defaultPrompt": "Read this shared ChatGPT link and extract the decisions and technical requirements."
   }
 }
