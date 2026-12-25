@@ -273,7 +273,8 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
     assert.strictEqual(parsedMock.turns.length, 2);
     assert.strictEqual(parsedMock.turns[0].ssrHtml, '<p>Hello</p>');
 
-    // Offline Gemini batchexecute ujx1Bf parser check
+    // Offline Gemini batchexecute ujx1Bf parser check (tables + citations + generated image + Canvas artifact)
+    const mockGeminiImgUrl = 'https://lh3.googleusercontent.com/gg/mock_image_token_123';
     const mockGeminiInner = [
       [
         null,
@@ -284,8 +285,12 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
             [['So sánh MVNO']],
             [[[
               'rc_1',
-              ['| Mạng | Năm |\n| --- | --- |\n| iTel | 2019 |\n\n<FollowUp label="More?" query="More"/>'],
+              ['| Mạng | Năm |\n| --- | --- |\n| iTel | 2019 |\n\n<Image alt="Atlas" src="image_generation_content/42"/>\n\nhttp://googleusercontent.com/immersive_entry_chip/0\n\n<FollowUp label="More?" query="More"/>'],
               [null, [[['snippet', null, null], [1], [['https://example.com/mvno', 'MVNO News']]]]],
+              null, null, null, null, null, null, null, null, null,
+              [null, null, null, null, null, null, null, [[[[null, null, null, [null, 1, 'atlas.png', mockGeminiImgUrl]], ['http://googleusercontent.com/image_generation_content/42']]]]],
+              null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+              [['c_1_index.html', null, 'Quiz App', null, '```html\n<!doctype html><h1>Hi</h1>\n```']],
             ]]],
           ],
         ],
@@ -300,6 +305,12 @@ DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const groups=_
     assert(!parsedGemini.turns[1].markdown.includes('<FollowUp'), 'Must strip <FollowUp> tags');
     assert(parsedGemini.turns[1].html.includes('<table>'), 'Must render GFM pipe table to HTML');
     assert(parsedGemini.turns[1].markdown.includes('[MVNO News](https://example.com/mvno)'), 'Must extract grounded citation link');
+    assert(parsedGemini.turns[1].markdown.includes(`![Atlas](${mockGeminiImgUrl})`), 'Must resolve generated image placeholder');
+    assert.strictEqual(parsedGemini.assetUrls.has(mockGeminiImgUrl), true, 'Must queue generated image for offline embedding');
+    assert.strictEqual(parsedGemini.artifacts.length, 1, 'Must extract Canvas artifact');
+    assert.strictEqual(parsedGemini.artifacts[0].filename, 'c_1_index.html');
+    assert.strictEqual(parsedGemini.artifacts[0].code, '<!doctype html><h1>Hi</h1>');
+    assert(parsedGemini.turns[1].html.includes('<details class="canvas">'), 'Must render Canvas collapsible block');
     process.stdout.write('PASS: Offline URL validator, ChatGPT & Gemini parsers, and static DIL renderer verified.\n');
 
     if (IS_CI_OFFLINE) {

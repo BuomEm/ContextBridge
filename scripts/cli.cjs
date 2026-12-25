@@ -402,6 +402,13 @@ async function runRead(args, manifestInfo, platform, cacheDir) {
       fs.writeFileSync(`${base}.md`, res.markdown, 'utf8');
       fs.writeFileSync(`${base}.json`, JSON.stringify({ meta: res.meta, turns: res.turns }, null, 2), 'utf8');
       fs.writeFileSync(path.join(outDir, `rich-${res.meta.slug}.html`), res.richHtml, 'utf8');
+      if (Array.isArray(res.artifacts) && res.artifacts.length > 0) {
+        const artDir = path.join(outDir, 'artifacts');
+        fs.mkdirSync(artDir, { recursive: true });
+        for (const art of res.artifacts) {
+          fs.writeFileSync(path.join(artDir, path.basename(art.filename)), art.code, 'utf8');
+        }
+      }
     }
   }
 
